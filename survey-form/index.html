@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Annual Patron Survey | Metropolitan Public Library</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header class="page-header">
+        <p class="library-name">Metropolitan Public Library System</p>
+        <h1 id="title">Annual Patron Survey</h1>
+        <p id="description">
+          Your feedback shapes our book purchases, digital archive funding, and
+          community programs for the coming year. It takes about 3 minutes.
+        </p>
+
+        <details>
+          <summary>Privacy &amp; data usage</summary>
+          <p>
+            All responses are combined for internal service evaluation. Your
+            contact information is only used to verify patrons and is never
+            shared with third parties.
+          </p>
+        </details>
+      </header>
+
+      <form id="survey-form" action="#" method="post">
+        <fieldset>
+          <legend>1. About you</legend>
+
+          <div class="field">
+            <label id="name-label" for="name">Full name</label>
+            <input
+              type="text"
+              id="name"
+              name="patron_name"
+              required
+              autocomplete="name"
+              placeholder="Eleanor Vance"
+            />
+          </div>
+
+          <div class="field">
+            <label id="email-label" for="email">Email address</label>
+            <input
+              type="email"
+              id="email"
+              name="patron_email"
+              required
+              autocomplete="email"
+              placeholder="patron@example.org"
+            />
+          </div>
+
+          <div class="field">
+            <label id="number-label" for="number">Age (minimum 13)</label>
+            <input
+              type="number"
+              id="number"
+              name="patron_age"
+              min="13"
+              max="110"
+              required
+              placeholder="13 – 110"
+            />
+          </div>
+
+          <div class="field">
+            <label for="membership">Membership type</label>
+            <select id="membership" name="membership_tier" required>
+              <option value="" disabled selected>Select your library card</option>
+              <optgroup label="Individual &amp; academic">
+                <option value="resident-standard">Resident standard</option>
+                <option value="student-educator">Student / academic researcher</option>
+                <option value="senior-citizen">Senior citizen (65+)</option>
+              </optgroup>
+              <optgroup label="Institutional &amp; non-resident">
+                <option value="non-resident">Regional non-resident</option>
+                <option value="institutional">Institutional / educator pass</option>
+              </optgroup>
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Overall satisfaction</legend>
+          <p class="question">
+            How likely are you to recommend our library to a friend or neighbor?
+          </p>
+
+          <div class="option">
+            <input type="radio" id="rec-highly" name="recommendation" value="highly-likely" />
+            <label for="rec-highly">
+              <strong>Highly likely</strong>
+              <span>Services consistently exceed expectations</span>
+            </label>
+          </div>
+          <div class="option">
+            <input type="radio" id="rec-likely" name="recommendation" value="somewhat-likely" />
+            <label for="rec-likely">
+              <strong>Somewhat likely</strong>
+              <span>Good, with a few areas to improve</span>
+            </label>
+          </div>
+          <div class="option">
+            <input type="radio" id="rec-unlikely" name="recommendation" value="unlikely" />
+            <label for="rec-unlikely">
+              <strong>Unlikely</strong>
+              <span>Significant improvements are needed</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. What you used</legend>
+          <p class="question">Which resources have you used in the past six months? Select all that apply.</p>
+
+          <div class="option">
+            <input type="checkbox" id="mpl-print" name="resources" value="print-collections" />
+            <label for="mpl-print">Print books &amp; interlibrary loans</label>
+          </div>
+          <div class="option">
+            <input type="checkbox" id="mpl-digital" name="resources" value="digital-archives" />
+            <label for="mpl-digital">E-books, digital media &amp; databases</label>
+          </div>
+          <div class="option">
+            <input type="checkbox" id="mpl-workspaces" name="resources" value="study-workspaces" />
+            <label for="mpl-workspaces">Reading rooms &amp; study spaces</label>
+          </div>
+          <div class="option">
+            <input type="checkbox" id="mpl-workshops" name="resources" value="community-programs" />
+            <label for="mpl-workshops">Exhibitions, lectures &amp; workshops</label>
+          </div>
+          <div class="option">
+            <input type="checkbox" id="mpl-tech" name="resources" value="public-workstations" />
+            <label for="mpl-tech">Computers, Wi-Fi &amp; printing</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>4. Your suggestions</legend>
+          <div class="field">
+            <label for="comments">
+              Any ideas for new titles, opening hours, or accessibility?
+            </label>
+            <textarea
+              id="comments"
+              name="comments"
+              rows="5"
+              placeholder="Tell us what we could do better..."
+            ></textarea>
+          </div>
+        </fieldset>
+
+        <button type="submit" id="submit">Submit survey</button>
+      </form>
+
+      <footer>
+        <p>Metropolitan Public Library System · Office of Patron Assessment</p>
+      </footer>
+    </main>
+  </body>
+</html>
