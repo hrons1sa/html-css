@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Inventory</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Book Inventory</h1>
+      <p class="intro">Track what you've read, what you're reading, and what's next.</p>
+
+      <div class="progress-row">
+        <p>4 of 6 books read</p>
+        <progress value="4" max="6">4 of 6</progress>
+      </div>
+
+      <div class="filters" role="radiogroup" aria-label="Filter books by status">
+        <input type="radio" name="filter" id="filter-all" checked />
+        <label for="filter-all">All (6)</label>
+
+        <input type="radio" name="filter" id="filter-read" />
+        <label for="filter-read">Read (4)</label>
+
+        <input type="radio" name="filter" id="filter-progress" />
+        <label for="filter-progress">In progress (1)</label>
+
+        <input type="radio" name="filter" id="filter-to-read" />
+        <label for="filter-to-read">To read (1)</label>
+      </div>
+
+      <p class="hint">Click a filter to narrow the list. Click the stars to change a rating.</p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Author</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Rating</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="read">
+              <td>Dune</td>
+              <td>Frank Herbert</td>
+              <td>Sci-Fi</td>
+              <td><span class="status">Read</span></td>
+              <td>
+                <div class="rating" role="radiogroup" aria-label="Rating for Dune">
+                  <input type="radio" name="rating-dune" id="dune-3" value="3" checked />
+                  <label for="dune-3" title="3 stars"><span class="sr-only">3 stars</span>★</label>
+                  <input type="radio" name="rating-dune" id="dune-2" value="2" />
+                  <label for="dune-2" title="2 stars"><span class="sr-only">2 stars</span>★</label>
+                  <input type="radio" name="rating-dune" id="dune-1" value="1" />
+                  <label for="dune-1" title="1 star"><span class="sr-only">1 star</span>★</label>
+                </div>
+              </td>
+            </tr>
+
+            <tr class="read">
+              <td>Atomic Habits</td>
+              <td>James Clear</td>
+              <td>Self-Help</td>
+              <td><span class="status">Read</span></td>
+              <td>
+                <div class="rating" role="radiogroup" aria-label="Rating for Atomic Habits">
+                  <input type="radio" name="rating-habits" id="habits-3" value="3" checked />
+                  <label for="habits-3" title="3 stars"><span class="sr-only">3 stars</span>★</label>
+                  <input type="radio" name="rating-habits" id="habits-2" value="2" />
+                  <label for="habits-2" title="2 stars"><span class="sr-only">2 stars</span>★</label>
+                  <input type="radio" name="rating-habits" id="habits-1" value="1" />
+                  <label for="habits-1" title="1 star"><span class="sr-only">1 star</span>★</label>
+                </div>
+              </td>
+            </tr>
+
+            <tr class="in-progress">
+              <td>Project Hail Mary</td>
+              <td>Andy Weir</td>
+              <td>Sci-Fi</td>
+              <td><span class="status">In Progress</span></td>
+              <td>
+                <div class="rating" role="radiogroup" aria-label="Rating for Project Hail Mary">
+                  <input type="radio" name="rating-hailmary" id="hailmary-3" value="3" />
+                  <label for="hailmary-3" title="3 stars"><span class="sr-only">3 stars</span>★</label>
+                  <input type="radio" name="rating-hailmary" id="hailmary-2" value="2" />
+                  <label for="hailmary-2" title="2 stars"><span class="sr-only">2 stars</span>★</label>
+                  <input type="radio" name="rating-hailmary" id="hailmary-1" value="1" />
+                  <label for="hailmary-1" title="1 star"><span class="sr-only">1 star</span>★</label>
+                </div>
+              </td>
+            </tr>
+
+            <tr class="read">
+              <td>The Hobbit</td>
+              <td>J.R.R. Tolkien</td>
+              <td>Fantasy</td>
+              <td><span class="status">Read</span></td>
+              <td>
+                <div class="rating" role="radiogroup" aria-label="Rating for The Hobbit">
+                  <input type="radio" name="rating-hobbit" id="hobbit-3" value="3" />
+                  <label for="hobbit-3" title="3 stars"><span class="sr-only">3 stars</span>★</label>
+                  <input type="radio" name="rating-hobbit" id="hobbit-2" value="2" checked />
+                  <label for="hobbit-2" title="2 stars"><span class="sr-only">2 stars</span>★</label>
+                  <input type="radio" name="rating-hobbit" id="hobbit-1" value="1" />
+                  <label for="hobbit-1" title="1 star"><span class="sr-only">1 star</span>★</label>
+                </div>
+              </td>
+            </tr>
+
+            <tr class="to-read">
+              <td>1984</td>
+              <td>George Orwell</td>
+              <td>Dystopian</td>
+              <td><span class="status">To Read</span></td>
+              <td>
+                <div class="rating" role="radiogroup" aria-label="Rating for 1984">
+                  <input type="radio" name="rating-nineteen84" id="nineteen84-3" value="3" />
+                  <label for="nineteen84-3" title="3 stars"><span class="sr-only">3 stars</span>★</label>
+                  <input type="radio" name="rating-nineteen84" id="nineteen84-2" value="2" />
+                  <label for="nineteen84-2" title="2 stars"><span class="sr-only">2 stars</span>★</label>
+                  <input type="radio" name="rating-nineteen84" id="nineteen84-1" value="1" />
+                  <label for="nineteen84-1" title="1 star"><span class="sr-only">1 star</span>★</label>
+                </div>
+              </td>
+            </tr>
+
+            <tr class="read">
+              <td>Sapiens</td>
+              <td>Yuval Noah Harari</td>
+              <td>History</td>
+              <td><span class="status">Read</span></td>
+              <td>
+                <div class="rating" role="radiogroup" aria-label="Rating for Sapiens">
+                  <input type="radio" name="rating-sapiens" id="sapiens-3" value="3" />
+                  <label for="sapiens-3" title="3 stars"><span class="sr-only">3 stars</span>★</label>
+                  <input type="radio" name="rating-sapiens" id="sapiens-2" value="2" />
+                  <label for="sapiens-2" title="2 stars"><span class="sr-only">2 stars</span>★</label>
+                  <input type="radio" name="rating-sapiens" id="sapiens-1" value="1" checked />
+                  <label for="sapiens-1" title="1 star"><span class="sr-only">1 star</span>★</label>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>
