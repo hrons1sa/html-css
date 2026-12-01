@@ -14,6 +14,16 @@ A responsive survey form for a public library, with a pink color theme.
 
 [View the code](survey-form)
 [View the live page](https://hrons1sa.github.io/html-css/survey-form/)
+
+### Technical Documentation Page
+A documentation page for a library system, with a sticky side menu and code examples.
+
+- Built with HTML and CSS
+- Works on phones and desktop
+
+[View the code](technical-documentation-page)
+[View the live page](https://hrons1sa.github.io/html-css/technical-documentation-page/)
+
 ## What I'm learning
 
 HTML, CSS, and building websites. I'm working towards a career as a
