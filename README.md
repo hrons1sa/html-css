@@ -33,6 +33,16 @@ A landing page for a book box subscription, with a pricing section and a looping
 [View the code](product-landing-page)
 [View the live page](https://hrons1sa.github.io/html-css/product-landing-page/)
 
+### Book Inventory App
+A reading list with status filters and clickable star ratings.
+
+- Built with HTML and CSS only
+- Filter by Read, In progress, or To read
+- Works on phones and desktop
+
+[View the code](book-inventory-app)
+[View the live page](https://hrons1sa.github.io/html-css/book-inventory-app/)
+
 ## What I'm learning
 
 HTML, CSS, and building websites. I'm working towards a career as a
