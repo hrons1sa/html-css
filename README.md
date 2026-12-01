@@ -24,6 +24,15 @@ A documentation page for a library system, with a sticky side menu and code exam
 [View the code](technical-documentation-page)
 [View the live page](https://hrons1sa.github.io/html-css/technical-documentation-page/)
 
+### Product Landing Page
+A landing page for a book box subscription, with a pricing section and a looping animation.
+
+- Built with HTML and CSS
+- Works on phones and desktop
+
+[View the code](product-landing-page)
+[View the live page](https://hrons1sa.github.io/html-css/product-landing-page/)
+
 ## What I'm learning
 
 HTML, CSS, and building websites. I'm working towards a career as a
