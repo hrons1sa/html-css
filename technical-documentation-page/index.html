@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LibriCore System Documentation</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav id="navbar">
+      <header>
+        <h1>LibriCore System Documentation</h1>
+      </header>
+      <a class="nav-link" href="#Introduction">Introduction</a>
+      <a class="nav-link" href="#Installation_and_Setup">Installation and Setup</a>
+      <a class="nav-link" href="#Cataloging_and_Metadata">Cataloging and Metadata</a>
+      <a class="nav-link" href="#Circulation_Rules">Circulation Rules</a>
+      <a class="nav-link" href="#REST_API_Reference">REST API Reference</a>
+    </nav>
+
+    <main id="main-doc">
+      <section class="main-section" id="Introduction">
+        <header>
+          <h2>Introduction</h2>
+        </header>
+        <p>
+          LibriCore is a cloud-based Integrated Library System (ILS) designed for public, academic, and private libraries. It streamlines cataloging, patron management, circulation tracking, and digital resource lending through a unified interface and RESTful API.
+        </p>
+        <h3>Key capabilities</h3>
+        <ul>
+          <li>
+            <strong>Automated cataloging:</strong> Supports MARC21, Dublin Core, and BibFrame metadata standards.
+          </li>
+          <li>
+            <strong>Real-time circulation:</strong> Tracks checkouts, returns, holds, and overdue notices across multiple branches.
+          </li>
+          <li>
+            <strong>Patron portal:</strong> Enables self-service renewals, digital e-book loans, and reading history tracking.
+          </li>
+          <li>
+            <strong>Open API:</strong> Allows third-party discovery layers and mobile apps to query catalog availability.
+          </li>
+        </ul>
+        <p>To verify your client connection to the LibriCore gateway, check the health endpoint:</p>
+        <pre><code>curl -I https://libricore.example</code></pre>
+      </section>
+
+      <section class="main-section" id="Installation_and_Setup">
+        <header>
+          <h2>Installation and Setup</h2>
+        </header>
+        <p>
+          Follow these steps to set up a local LibriCore development environment using the command line.
+        </p>
+        <ol>
+          <li>
+            <strong>Clone the repository:</strong> Download the core source files from the version control server.
+          </li>
+          <li>
+            <strong>Install dependencies:</strong> Resolve required packages using your package manager.
+          </li>
+          <li>
+            <strong>Configure environment variables:</strong> Set up database credentials and branch identifiers.
+          </li>
+          <li>
+            <strong>Run database migrations:</strong> Create the tables for items, patrons, and circulation logs.
+          </li>
+        </ol>
+        <pre><code>git clone https://github.com/example/libricore-ils.git
+cd libricore-ils
+npm install
+cp .env.example .env
+npm run db:migrate
+npm run start:dev</code></pre>
+        <p>
+          Once the server starts, open the administrative dashboard at <code>http://localhost:8080/admin</code>.
+        </p>
+      </section>
+
+      <section class="main-section" id="Cataloging_and_Metadata">
+        <header>
+          <h2>Cataloging and Metadata</h2>
+        </header>
+        <p>
+          LibriCore organizes physical and digital holdings in two levels: <strong>bibliographic records</strong> (the intellectual work) and <strong>item records</strong> (the physical copy or digital license).
+        </p>
+        <h3>Classification systems</h3>
+        <ul>
+          <li>
+            <strong>Dewey Decimal Classification (DDC):</strong> Recommended for public and K–12 school libraries.
+          </li>
+          <li>
+            <strong>Library of Congress Classification (LCC):</strong> Recommended for university and research collections.
+          </li>
+          <li>
+            <strong>Custom shelf locations:</strong> Supports local prefixes such as <code>REF</code> (Reference), <code>JUV</code> (Juvenile), and <code>PER</code> (Periodicals).
+          </li>
+        </ul>
+        <h3>Importing MARC records</h3>
+        <p>
+          You can import bibliographic data in bulk from standard <code>.mrc</code> or <code>.xml</code> files using the command-line tool:
+        </p>
+        <pre><code>libricore import --format=marc21 --branch=MAIN --file=./batch_acquisitions.mrc</code></pre>
+      </section>
+
+      <section class="main-section" id="Circulation_Rules">
+        <header>
+          <h2>Circulation Rules</h2>
+        </header>
+        <p>
+          Circulation policies set loan lengths, renewal limits, and fines based on <strong>patron type</strong> and <strong>material type</strong>.
+        </p>
+        <ul>
+          <li>
+            <strong>Standard books:</strong> 21-day loan with up to 2 automatic renewals if no holds exist.
+          </li>
+          <li>
+            <strong>Media and audiovisual:</strong> 7-day loan with 1 renewal allowed.
+          </li>
+          <li>
+            <strong>Reference materials:</strong> In-library use only; checkout needs a staff override.
+          </li>
+          <li>
+            <strong>Interlibrary loans (ILL):</strong> 14-day loan, governed by lending library agreements.
+          </li>
+        </ul>
+        <h3>Policy configuration file</h3>
+        <p>
+          Branch administrators can change loan periods in the <code>circulation.json</code> file:
+        </p>
+        <pre><code>{
+  "branch_code": "CENTRAL",
+  "loan_rules": {
+    "standard_book": { "days": 21, "max_renewals": 2 },
+    "audiovisual": { "days": 7, "max_renewals": 1 },
+    "reference": { "days": 0, "staff_override_required": true }
+  }
+}</code></pre>
+      </section>
+
+      <section class="main-section" id="REST_API_Reference">
+        <header>
+          <h2>REST API Reference</h2>
+        </header>
+        <p>
+          The LibriCore API uses standard HTTP methods and returns JSON. Every request must include an <code>Authorization: Bearer &lt;API_TOKEN&gt;</code> header.
+        </p>
+        <h3>Search catalog items</h3>
+        <p>
+          Get a paginated list of bibliographic records that match a title, author, or ISBN with <code>GET /api/v1/catalog/search</code>.
+        </p>
+        <h3>Query parameters</h3>
+        <ul>
+          <li>
+            <code>q</code> (string, required): Search term, such as title keywords or a 13-digit ISBN.
+          </li>
+          <li>
+            <code>branch</code> (string, optional): Filter availability by branch code, such as <code>CENTRAL</code> or <code>WEST</code>.
+          </li>
+          <li>
+            <code>available_only</code> (boolean, optional): Set to <code>true</code> to return only items currently on the shelf.
+          </li>
+        </ul>
+        <h3>Example request</h3>
+        <pre><code>curl -X GET "https://libricore.example/api/v1/catalog/search?q=crime+and+punishment&amp;available_only=true" \
+  -H "Authorization: Bearer YOUR_API_TOKEN"</code></pre>
+        <h3>Example response</h3>
+        <pre><code>{
+  "status": "success",
+  "total_results": 1,
+  "items": [
+    {
+      "bib_id": "BIB-88412",
+      "title": "Crime and Punishment",
+      "author": "Fyodor Dostoevsky",
+      "isbn": "9780140449136",
+      "call_number": "PG3326 .C7 2003",
+      "copies_available": 3,
+      "branch": "CENTRAL"
+    }
+  ]
+}</code></pre>
+      </section>
+    </main>
+  </body>
+</html>
